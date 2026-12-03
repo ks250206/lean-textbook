@@ -50,4 +50,35 @@ example (y hi : Int) (xs : List Int) :
     y ∈ atMost hi xs ↔ y ∈ xs ∧ y ≤ hi := by
   simp [atMost]
 
+example (P Q R : Prop) (h : P ∧ Q) (step : P → R) : R := by
+  exact step h.left
+
+def addPresent (a b : Option Nat) : Option Nat := do
+  let x ← a
+  let y ← b
+  pure (x + y)
+
+example : addPresent (some 5) (some 2) = some 7 := rfl
+example : addPresent (some 5) none = none := rfl
+
+structure Percent where
+  value : Nat
+  inRange : value ≤ 100
+
+def Percent.parse (n : Nat) : Option Percent :=
+  if h : n ≤ 100 then some ⟨n, h⟩ else none
+
+example (p : Percent) : p.value ≤ 100 := p.inRange
+example : (Percent.parse 101).isNone = true := rfl
+example : (Percent.parse 100).isSome = true := rfl
+
+def acceptAtMost (limit n : Nat) : Option Nat :=
+  if n ≤ limit then some n else none
+
+example : acceptAtMost 10 10 = some 10 := rfl
+
+theorem enough_accepts (limit n : Nat) (h : n ≤ limit) :
+    acceptAtMost limit n = some n := by
+  simp [acceptAtMost, h]
+
 end LeanBook

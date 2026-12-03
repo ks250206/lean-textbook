@@ -24,6 +24,19 @@ jobs:
           node-version: '22'
           cache: npm
       - uses: actions/configure-pages@v5
+      - name: Verify the Lean examples
+        shell: bash
+        run: |
+          tag="$(sed -n 's|^leanprover/lean4:\(v[0-9A-Za-z.-]*\)$|\1|p' lean-toolchain)"
+          test -n "$tag"
+          version="${tag#v}"
+          archive="lean-${version}-linux.tar.zst"
+          curl --fail --location --retry 3 "https://github.com/leanprover/lean4/releases/download/${tag}/${archive}" --output "$RUNNER_TEMP/$archive"
+          tar --zstd -xf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP"
+          export PATH="$RUNNER_TEMP/lean-${version}-linux/bin:$PATH"
+          bash scripts/check-examples.sh
+          git diff --exit-code -- public/examples src/content/docs/reference/downloads.md
+          test -z "$(git ls-files --others --exclude-standard -- public/examples)"
       - run: npm ci
       - run: npm run build
         env:

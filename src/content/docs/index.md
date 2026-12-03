@@ -20,6 +20,12 @@ sidebar:
 | Python や Rust の仕様を検証したい | [仕様と実装を分ける](./verification/specification/) |
 | すぐに試して理解したい | [演習と解答](./reference/exercises/) |
 
+## 手を動かす3つのコース
+
+- **証明がはじめて：** [命題と証明](./proof/propositions/) → [ゴールから証明を組み立てる](./proof/proof-workflow/) → [演習](./reference/exercises/)。
+- **アプリを書きたい：** [型・値・関数](./language/basics/) → [Option・Except・IO](./language/effects/) → [型で不正な入力を防ぐCRUD](./projects/typed-crud/)。
+- **実験データを扱いたい：** [テスト・型・証明を使い分ける](./verification/testing-boundaries/) → [測定値フィルタ](./verification/data-filter/) → [仕様と実装を分ける](./verification/specification/)。
+
 ## この本の使い方
 
 各章のコードは、特記がない限り先頭に `import Std` を置き、章ごとに新しい `.lean` ファイルに貼って上から順に試します。数学のための追加ライブラリ Mathlib は必須ではありません。実行は `#eval`、型は `#check`、振る舞いの保証は `example` で確認します。

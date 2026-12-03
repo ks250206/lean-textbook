@@ -17,6 +17,7 @@ export default defineConfig({
       { label: 'Ⅰ · プログラミング', autogenerate: { directory: 'language' } },
       { label: 'Ⅱ · 証明', autogenerate: { directory: 'proof' } },
       { label: 'Ⅲ · 仕様検証', autogenerate: { directory: 'verification' } },
+      { label: 'Ⅳ · 実践プロジェクト', autogenerate: { directory: 'projects' } },
       { label: '付録', autogenerate: { directory: 'reference' } },
     ],
   })],

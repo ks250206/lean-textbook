@@ -17,8 +17,7 @@ npm run build
 本文は `src/content/docs/`、ダウンロード用の Lean ソースは `public/examples/` にあります。本文のコード例を変更したら、次のコマンドで章別ファイルを更新して検証できます。検証には Python 3 と、`lean-toolchain` に指定された Lean 4.32.0（Elan）が必要です。
 
 ```sh
-python3 scripts-prep.py
-for f in public/examples/*.lean; do lean -DwarningAsError=true "$f" || exit 1; done
+bash scripts/check-examples.sh
 ```
 
-Git にはソースのみを置き、ビルド成果物の `dist/` は追跡しません。GitHub Pages には GitHub Actions がビルドした成果物を公開します。
+Git にはソースのみを置き、ビルド成果物の `dist/` は追跡しません。GitHub Actions は、公開前にすべての Lean 例を固定バージョンで検査し、本文とダウンロード用ファイルのずれがないことを確認します。GitHub Pages には検査を通過したビルドだけを公開します。

@@ -133,3 +133,78 @@ example (y hi : Int) (xs : List Int) :
 ```
 
 </details>
+
+## 9. 左の証明だけを使う
+
+`h : P ∧ Q` と `step : P → R` があるとき、`R` を示してください。`exact h` が使えない理由を、型で説明してみましょう。
+
+<details><summary>解答</summary>
+
+```lean
+example (P Q R : Prop) (h : P ∧ Q) (step : P → R) : R := by
+  exact step h.left
+```
+
+`h.left : P` を `step` に渡して初めて `R` になります。
+
+</details>
+
+## 10. 二つの入力がそろった時だけ足す
+
+`Option Nat` の二つの入力から和を求め、どちらかが `none` なら `none` を返してください。パターンマッチで書いたあと、`do` に書き換えてみましょう。
+
+<details><summary>解答</summary>
+
+```lean
+def addPresent (a b : Option Nat) : Option Nat := do
+  let x ← a
+  let y ← b
+  pure (x + y)
+
+example : addPresent (some 5) (some 2) = some 7 := rfl
+example : addPresent (some 5) none = none := rfl
+```
+
+</details>
+
+## 11. 値の範囲を型に入れる
+
+百分率を表す構造体を作り、`value ≤ 100` が常に成り立つようにしてください。101 を受け取ったときの処理も、型に出してください。
+
+<details><summary>解答</summary>
+
+```lean
+structure Percent where
+  value : Nat
+  inRange : value ≤ 100
+
+def Percent.parse (n : Nat) : Option Percent :=
+  if h : n ≤ 100 then some ⟨n, h⟩ else none
+
+example (p : Percent) : p.value ≤ 100 := p.inRange
+example : (Percent.parse 101).isNone = true := rfl
+example : (Percent.parse 100).isSome = true := rfl
+```
+
+101 は入力としては受け取れますが、`Percent` には変換できません。
+
+</details>
+
+## 12. 境界値だけでなく、任意の入力を保証する
+
+`n` が上限 `limit` 以下なら、その値を採用する関数を作ります。ちょうど上限の値はテストし、それとは別に「上限以下は必ず採用する」をすべての入力に対して証明してください。
+
+<details><summary>解答</summary>
+
+```lean
+def acceptAtMost (limit n : Nat) : Option Nat :=
+  if n ≤ limit then some n else none
+
+example : acceptAtMost 10 10 = some 10 := rfl
+
+theorem enough_accepts (limit n : Nat) (h : n ≤ limit) :
+    acceptAtMost limit n = some n := by
+  simp [acceptAtMost, h]
+```
+
+</details>
