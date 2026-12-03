@@ -1,0 +1,42 @@
+
+:root {
+  --sl-font: "Inter", -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+  --sl-content-width: 48rem;
+  --sl-text-base: 1rem;
+  --sl-line-height: 1.85;
+  --sl-color-accent-low: #12233c;
+  --sl-color-accent: #63b8ef;
+  --sl-color-accent-high: #d0f0ff;
+}
+:root[data-theme="light"] {
+  --sl-color-accent-low: #dceefb;
+  --sl-color-accent: #07577f;
+  --sl-color-accent-high: #102d47;
+}
+.book-lead {
+  border: 1px solid var(--sl-color-gray-5);
+  border-left: 0.28rem solid var(--sl-color-accent);
+  background: var(--sl-color-accent-low);
+  color: var(--sl-color-white);
+  border-radius: 0.85rem;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+}
+.sl-markdown-content .book-kicker {
+  color: var(--sl-color-accent-high);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  font-size: 0.875rem;
+}
+.sl-markdown-content .book-statement {
+  font-size: clamp(1.75rem, 5.5vw, 3.25rem);
+  font-weight: 760;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+  margin-top: 0.45rem;
+}
+.sl-markdown-content details {
+  padding: .65rem 1rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: .5rem;
+}
+.sl-markdown-content summary { cursor: pointer; font-weight: 650; }
